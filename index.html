@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Emotion Memory Booth</title>
+
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script defer src="script.js"></script>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  background-color: #ffe6ef;
+  position: relative;
+  overflow: hidden;
+}
+
+/* BOW BACKGROUND */
+body::before {
+  content: "🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀 🎀🎀 🎀";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  font-size: 55px;
+  color: #5d0522;   /* slightly darker pink */
+  opacity: 0.32;    /* more visible but still soft */
+  line-height: 120px;
+  letter-spacing: 40px;
+  white-space: pre-wrap;
+  pointer-events: none;
+}
+
+.polaroid {
+  background: #fff;
+  padding: 30px 30px 90px 30px;
+  border-radius: 16px;
+  box-shadow: 0 25px 60px rgba(255, 105, 180, 0.25);
+  text-align: center;
+  position: relative;
+  width: 600px;   /* bigger */
+}
+
+#container {
+  position: relative;
+}
+
+video {
+  width: 520px;   /* bigger camera */
+  border-radius: 14px;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#emotionLabel {
+  margin-top: 18px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #ff4d8d;
+  font-weight: 600;
+}
+
+#bars {
+  margin-top: 10px;
+  text-align: left;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 20px;
+  margin: 6px 0;
+  background: #ffe0ec;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #ff85a2, #b50747);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+button {
+  margin-top: 18px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d8d;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255,77,141,0.4);
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+.camera-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.side-emoji {
+  font-size: 40px;
+  margin: 0 15px;
+  animation: float 2s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-8px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="polaroid">
+  <div class="camera-wrapper">
+
+
+  <div id="container">
+    <video id="video" autoplay muted></video>
+  </div>
+    
+</div>
+
+  <div id="emotionLabel">DETECTING EMOTIONS...</div>
+
+  <div id="bars"></div>
+
+  <button id="snapBtn">📷 SNAP MEMORY</button>
+</div>
+
+<audio id="shutterSound" src="https://www.soundjay.com/mechanical/camera-shutter-click-01.mp3"></audio>
+
+</body>
+</html>
